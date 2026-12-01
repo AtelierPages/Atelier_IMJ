@@ -1,3 +1,4 @@
+
 /* ===== Variables de marca (colores tomados del logo) ===== */
 :root {
   --morado: #3d1240;
@@ -44,6 +45,7 @@ main {
   position: relative;
   top: -20px;
 }
+
 /* ===== Nieve sobre el logo (el logo no se modifica) ===== */
 .logo-navidad {
   position: center;
@@ -52,7 +54,7 @@ main {
   margin: 18px auto 20px;
 }
 
-/* Capa de nieve: cubre el logo y un poco de su alrededor */
+/* Capa de nieve */
 .nieve {
   position: fixed;
   inset: 0;
@@ -88,7 +90,10 @@ main {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .copo { animation: none; display: none; }
+  .copo {
+    animation: none;
+    display: none;
+  }
 }
 
 h1 {
@@ -185,61 +190,32 @@ footer {
   padding: 20px 16px;
 }
 
-
-
-
 /* ===== Botón de promociones navideñas ===== */
 
 .boton-promociones {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-  background: linear-gradient(135deg, #6b2a6e, #3d1240);
-  color: #fff;
+  background-color: #176344;
+  color: #ffffff;
   border: 2px solid var(--dorado);
-  box-shadow:
-    0 4px 16px rgba(232, 169, 60, 0.35),
-    inset 0 0 12px rgba(255, 255, 255, 0.08);
-  animation: brillo-navidad 2.5s ease-in-out infinite;
+  box-shadow: 0 4px 14px rgba(23, 99, 68, 0.35);
+  animation: brillo-navidad 2s ease-in-out infinite;
 }
 
 .boton-promociones svg {
   color: var(--dorado-claro);
-  position: relative;
-  z-index: 2;
-}
-
-.boton-promociones {
-  background-image:
-    radial-gradient(circle, rgba(255,255,255,.9) 1px, transparent 2px),
-    linear-gradient(135deg, #6b2a6e, #3d1240);
-  background-size: 35px 35px, 100% 100%;
-  animation: nieve-boton 5s linear infinite,
-             brillo-navidad 2.5s ease-in-out infinite;
 }
 
 .destello-navidad {
   color: var(--dorado-claro);
   font-size: 1.3rem;
-  position: relative;
-  z-index: 2;
-}
-
-@keyframes nieve-boton {
-  from {
-    background-position: 0 -35px, 0 0;
-  }
-  to {
-    background-position: 35px 70px, 0 0;
-  }
 }
 
 @keyframes brillo-navidad {
   0%, 100% {
-    box-shadow: 0 4px 14px rgba(232, 169, 60, 0.25);
+    box-shadow: 0 4px 14px rgba(23, 99, 68, 0.35);
   }
+
   50% {
-    box-shadow: 0 4px 22px rgba(232, 169, 60, 0.55);
+    box-shadow: 0 4px 24px rgba(232, 169, 60, 0.75);
   }
 }
 
