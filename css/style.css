@@ -184,3 +184,123 @@ footer {
   text-align: center;
   padding: 20px 16px;
 }
+
+
+
+
+/* ===== Botón de promociones navideñas ===== */
+
+.boton-promociones {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(135deg, #6b2a6e, #3d1240);
+  color: #fff;
+  border: 2px solid var(--dorado);
+  box-shadow:
+    0 4px 16px rgba(232, 169, 60, 0.35),
+    inset 0 0 12px rgba(255, 255, 255, 0.08);
+  animation: brillo-navidad 2.5s ease-in-out infinite;
+}
+
+.boton-promociones svg {
+  color: var(--dorado-claro);
+  position: relative;
+  z-index: 2;
+}
+
+.boton-promociones {
+  background-image:
+    radial-gradient(circle, rgba(255,255,255,.9) 1px, transparent 2px),
+    linear-gradient(135deg, #6b2a6e, #3d1240);
+  background-size: 35px 35px, 100% 100%;
+  animation: nieve-boton 5s linear infinite,
+             brillo-navidad 2.5s ease-in-out infinite;
+}
+
+.destello-navidad {
+  color: var(--dorado-claro);
+  font-size: 1.3rem;
+  position: relative;
+  z-index: 2;
+}
+
+@keyframes nieve-boton {
+  from {
+    background-position: 0 -35px, 0 0;
+  }
+  to {
+    background-position: 35px 70px, 0 0;
+  }
+}
+
+@keyframes brillo-navidad {
+  0%, 100% {
+    box-shadow: 0 4px 14px rgba(232, 169, 60, 0.25);
+  }
+  50% {
+    box-shadow: 0 4px 22px rgba(232, 169, 60, 0.55);
+  }
+}
+
+/* ===== Página de promociones navideñas ===== */
+
+.pagina-promociones {
+  max-width: 1050px;
+  margin: auto;
+  padding: 35px 20px 50px;
+  text-align: center;
+}
+
+.titulo-promociones {
+  color: var(--dorado-claro);
+  font-size: 2rem;
+  margin-bottom: 8px;
+}
+
+.texto-promociones {
+  color: var(--texto-suave);
+  margin-bottom: 30px;
+}
+
+.promociones-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.promocion-card {
+  overflow: hidden;
+  border: 1px solid rgba(232, 169, 60, 0.45);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s ease;
+}
+
+.promocion-card:hover {
+  transform: translateY(-4px);
+}
+
+.promocion-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 600px) {
+  .promociones-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .titulo-promociones {
+    font-size: 1.6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boton-promociones {
+    animation: none;
+  }
+}
